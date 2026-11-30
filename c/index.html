@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チアる｜サークルに誘われました</title>
+<!-- LINE・メッセージ・X に貼ったとき、ロゴと説明つきのカードで出す（リンクだけだと怪しく見えるため） -->
+<meta name="description" content="同じ大学の友だちについての、ほめる質問に答えるアプリ。選ばれた人には「1年の女子から、チアが届いた」と届きます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="チアる">
+<meta property="og:title" content="チアるのサークルに誘われました">
+<meta property="og:description" content="「いるだけで場が明るくなる人」に選ばれると、「1年の女子から」チアが届く。同じ大学の友だちとほめあうアプリ（18歳以上の大学生向け）">
+<meta property="og:image" content="https://sabakan-app.github.io/chiaru/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="apple-itunes-app" content="app-id=6828329282">
+<link rel="icon" href="../logo.png">
+<style>
+:root{--bg:#F5F1FF;--card:#fff;--ink:#2B1A66;--sub:#6E5FA8;--line:#E3DAFF;--accent:#5B2EFF;--yellow:#FFD23F;--pink:#FF6FAE}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"Hiragino Sans",sans-serif}
+main{max-width:440px;margin:0 auto;padding:40px 20px 48px;display:grid;gap:18px}
+.logo{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 28px #5B2EFF40;justify-self:center}
+h1{font-size:26px;line-height:1.4;margin:0;text-align:center}
+.lead{color:var(--sub);text-align:center;margin:0}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 18px #2B1A6614;display:grid;gap:10px}
+.card h2{font-size:15px;margin:0}
+.sample{text-align:center;padding:6px 0}
+.sample b{display:block;color:#C2337A;font-size:13px}
+.sample span{font-size:20px;font-weight:800}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px}
+li::before{content:"✓";color:var(--accent);font-weight:800}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;border-radius:999px;padding:16px}
+.main{background:var(--accent);color:#fff}
+.sub{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.step{font-size:13px;color:var(--sub);text-align:center;margin:0}
+.code{text-align:center}
+.big{cursor:pointer;border:0;background:none;padding:0;width:100%;font-size:30px;font-weight:800;letter-spacing:4px;margin:0;color:var(--accent);font-family:ui-monospace,Menlo,monospace}
+footer{font-size:12px;color:var(--sub);text-align:center}
+footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../logo.png" alt="チアるのアイコン">
+  <h1 id="title">チアるのサークルに<br>誘われました</h1>
+  <p class="lead">同じ大学の友だちについての、ほめる質問に答えて、4人から1人を選ぶアプリです。</p>
+
+  <div class="card">
+    <h2>選ばれた人には、こう届きます</h2>
+    <div class="sample"><b>1年の女子から、チアが届いた</b><span>いるだけで<br>場が明るくなる人</span></div>
+  </div>
+
+  <div class="card">
+    <h2>安心して使えるように</h2>
+    <ul>
+      <li>質問は、ほめる・笑える内容だけ</li>
+      <li>選ばれた人に届くのは、基本は「学年と性別」だけ（会員〈有料〉などには、頭文字や名前が見えることがあります）</li>
+      <li>18歳以上の大学生・大学院生だけが使えます。いまは東京の大学から順に開放中です</li>
+      <li>いやなことがあれば、ブロックと通報ができます</li>
+    </ul>
+  </div>
+
+  <div class="card" id="circlebox" hidden>
+    <h2>登録すると、すぐこのサークルに入れます</h2>
+    <p class="step">リンクから来た人は、登録のあとで自動でメンバーになります（アプリでいつでも抜けられます）。メンバーどうしは、名前・写真・学年が一覧で見えます。フォローは自動ではしません。</p>
+  </div>
+
+  <div class="card code" id="codebox" hidden>
+    <h2>友だちの招待コード</h2>
+    <button type="button" class="big" id="code" aria-label="招待コードをコピー"></button>
+    <p class="step" id="copied" role="status">押すとコピーできます</p>
+    <p class="step">下のボタンで入れたら、アプリを開くだけ。「◯◯さんの招待で始める？」と出ます（出ないときは、このコードを貼ってください）。<br>登録が終わると、招待してくれた友だちと相互フォローになります。</p>
+  </div>
+
+  <a class="btn main" id="store" href="https://apps.apple.com/jp/app/id6828329282">App Store で入れる（無料・アプリ内課金あり）</a>
+  <p class="step" id="storenote" hidden>入れたら、アプリを開くだけ。招待はアプリが読みとります</p>
+  <a class="btn sub" id="open" href="chiaru://">もう入れている人は、アプリで入る</a>
+  <p class="step">開かないときは、メニュー（…）から Safari で開いてください。</p>
+
+  <footer>
+    運営: さば缶 ・ <a href="../terms.html">利用規約</a> ・ <a href="../privacy.html">プライバシーポリシー</a>
+  </footer>
+</main>
+<script>
+// サークルの番号は ?k=、共有した人の招待コードは ?c= で受けとる（英数字だけ通す。2026-11-09）
+// 「App Store で入れる」を押したとき、このページのリンクをコピーしておく。アプリをはじめて開いたとき、アプリがそれを1回だけ読み、サークルに入る
+const q = new URLSearchParams(location.search);
+const clean = (v) => (v || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);
+const circle = clean(q.get('k'));
+const code = clean(q.get('c'));
+// サークル名をページに出す（11/09 運営の決定「その方が招待の効果が高くなる」）。ログイン前に呼べる circle_by_code（名前と大学だけ・IP ごとに1時間60回）
+// {{SUPABASE_URL}} と {{SUPABASE_PUBLISHABLE_KEY}} は、公開するときに入れる（公開してよい方の鍵。secret の鍵は入れない）。入っていなければ名前は出さない
+const API = '{{SUPABASE_URL}}';
+const KEY = '{{SUPABASE_PUBLISHABLE_KEY}}';
+if (circle && API.startsWith('https://')) {
+  fetch(API + '/rest/v1/rpc/circle_by_code', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: circle }) })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((rows) => {
+      const name = rows && rows[0] && rows[0].name;
+      if (!name) return;
+      const t = document.getElementById('title');
+      t.textContent = '「' + String(name).slice(0, 30) + '」に誘われました';  // 文字として入れる（HTML として入れない）
+      document.title = 'チアる｜「' + String(name).slice(0, 30) + '」に誘われました';
+    })
+    .catch(() => {});
+}
+if (circle) {
+  document.getElementById('circlebox').hidden = false;
+  document.getElementById('open').href = 'chiaru://c/' + circle + (code ? '?c=' + code : '');
+  document.getElementById('storenote').hidden = false;
+  const link = 'https://sabakan-app.github.io/chiaru/c/?k=' + encodeURIComponent(circle) + (code ? '&c=' + encodeURIComponent(code) : '');
+  document.getElementById('store').addEventListener('click', (e) => {
+    const go = e.currentTarget.href;
+    e.preventDefault();
+    const done = () => { location.href = go; };
+    (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(done, done);
+  });
+}
+if (code) {
+  document.getElementById('code').textContent = code;
+  document.getElementById('codebox').hidden = false;
+  const copied = document.getElementById('copied');
+  document.getElementById('code').addEventListener('click', () => {
+    (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => { copied.textContent = 'コピーしました'; }, () => { copied.textContent = 'コピーできませんでした。長押しで選んでコピーしてね'; });
+  });
+}
+</script>
+</body>
+</html>
